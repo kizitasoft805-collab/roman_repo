@@ -1,0 +1,45 @@
+{% if tithes_data %}
+    <h3>📊 Tithes Trend (Current Year)</h3>
+    <canvas id="tithesTrendChart"></canvas>
+    
+    <p id="tithesAnalysis"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Parse JSON data from Django
+        const tithesData = JSON.parse('{{ tithes_data|safe }}');
+
+        if (tithesData.labels.length > 0) {
+            const ctx = document.getElementById('tithesTrendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: tithesData.labels,
+                    datasets: [{
+                        label: 'Total Tithes (TZS)',
+                        data: tithesData.data,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Display analysis
+            document.getElementById("tithesAnalysis").innerHTML = `<strong>${tithesData.analysis}</strong>`;
+        } else {
+            document.getElementById("tithesAnalysis").innerHTML = `<p>No tithes data available for the current year.</p>`;
+        }
+    </script>
+{% else %}
+    <p>No tithes data available for the current year.</p>
+{% endif %}

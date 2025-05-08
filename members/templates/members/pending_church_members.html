@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    padding: 0;
+    box-sizing: border-box;
+    gap: 20px;
+    width: 100%;
+">
+    <!-- Heading -->
+    <h2 style="
+        font-size: 24px;
+        font-weight: bold;
+        color: #007bff;
+        margin: 0;
+    ">
+        <span class="notranslate emoji">⏳</span> Pending Church Members
+    </h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: #28a745; margin-top: 20px; text-align: center;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if pending_members %}
+        <!-- Full-Width Table Wrapper -->
+        <div style="
+            width: 100%;
+            overflow-x: auto;
+        ">
+            <table style="
+                width: 100%;
+                border-collapse: collapse;
+                border: 1px solid #ddd;
+                text-align: left;
+                margin: 0;
+            ">
+                <thead>
+                    <tr style="
+                        font-weight: bold;
+                        text-transform: uppercase;
+                        border-bottom: 2px solid #ddd;
+                    ">
+                        <th style="padding: 10px; white-space: nowrap;">S/N</th>
+                        <th style="padding: 10px; white-space: nowrap;">Passport</th>
+                        <th style="padding: 10px; white-space: nowrap;">Member ID</th>
+                        <th style="padding: 10px; white-space: nowrap;">Full Name</th>
+                        <th style="padding: 10px; white-space: nowrap;">Phone Number</th>
+                        <th style="padding: 10px; white-space: nowrap;">Email</th>
+                        <th style="padding: 10px; white-space: nowrap;">Status</th>
+                        <th style="padding: 10px; white-space: nowrap;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in pending_members %}
+                        <tr style="border-bottom: 1px solid #ddd;" id="member-{{ member.pk }}">
+                            <td style="padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ forloop.counter }}</td>
+                            <td style="padding: 10px; white-space: nowrap;">
+                                {% if member.passport %}
+                                    <img src="{{ member.passport.url }}" alt="{{ member.full_name }} Passport" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                                {% else %}
+                                    {% if member.gender == 'Male' %}
+                                        <img src="{% static 'images/male.png' %}" alt="Default Male" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                                    {% else %}
+                                        <img src="{% static 'images/female.png' %}" alt="Default Female" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                            <td style="padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ member.member_id }}</td>
+                            <td style="padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ member.full_name }}</td>
+                            <td style="padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ member.phone_number }}</td>
+                            <td style="padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ member.email|default:"Not provided" }}</td>
+                            <td style="padding: 10px; white-space: nowrap;" class="status-cell">{{ member.status }}</td>
+                            <td style="padding: 10px; white-space: nowrap;">
+                                <a href="{% url 'update_church_member' pk=member.pk %}" style="
+                                    color: #ffc107;
+                                    text-decoration: none;
+                                    font-size: 16px;
+                                    margin-right: 10px;
+                                " title="Edit">
+                                    <span class="notranslate emoji">✏️</span>
+                                </a>
+                                <a href="{% url 'church_member_detail' pk=member.pk %}" style="
+                                    color: #28a745;
+                                    text-decoration: none;
+                                    font-size: 16px;
+                                    margin-right: 10px;
+                                " title="View">
+                                    <span class="notranslate emoji">👀</span>
+                                </a>
+                                <a href="{% url 'delete_church_member' pk=member.pk %}" style="
+                                    color: #f44336;
+                                    text-decoration: none;
+                                    font-size: 16px;
+                                    margin-right: 10px;
+                                " title="Delete">
+                                    <span class="notranslate emoji">🗑️</span>
+                                </a>
+                                <button onclick="approveMember({{ member.pk }})" style="
+                                    color: #9c27b0;
+                                    background: none;
+                                    border: none;
+                                    font-size: 16px;
+                                    cursor: pointer;
+                                    margin-right: 10px;
+                                " title="Approve">
+                                    <span class="notranslate emoji">✅</span>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: #555; margin-top: 20px;">
+            No pending members found.
+        </p>
+    {% endif %}
+</div>
+
+<style>
+    .emoji {
+        font-size: 1.2rem;
+    }
+</style>
+
+<script>
+    function approveMember(memberId) {
+        const confirmed = confirm("Are you sure you want to approve this member? Please ensure this is a valid member of the church and has entered valid details.");
+        if (confirmed) {
+            fetch(`/members/approve/${memberId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const row = document.getElementById(`member-${memberId}`);
+                    const statusCell = row.querySelector('.status-cell');
+                    if (statusCell) {
+                        statusCell.textContent = data.status;
+                        const approveButton = row.querySelector('button[title="Approve"]');
+                        if (approveButton) {
+                            approveButton.remove(); // Remove the Approve button
+                        }
+                    } else {
+                        console.error('Status cell not found for member:', memberId);
+                    }
+                } else {
+                    alert('Failed to approve member: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while approving the member.');
+            });
+        }
+    }
+</script>
+{% endblock %}

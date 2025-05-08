@@ -1,0 +1,147 @@
+{% extends 'accountant_base.html' %}
+
+{% block content %}
+<!-- 💰 Finance Dashboard Header -->
+<h2 class="finance-title">💵 Finance Management</h2>
+
+<!-- 📊 Finance Sections -->
+<div class="finance-grid">
+    <!-- Offerings (Sadaka) Box -->
+    <a href="{% url 'accountant_offerings_list' %}" class="finance-box offerings-box">
+        <div class="box-content">
+            <div>
+                <h3>💰 Offerings (Sadaka)</h3>
+                <p>Manage church offerings and donations.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- Tithe (Zaka) Box -->
+    <a href="{% url 'accountant_tithe_list' %}" class="finance-box tithe-box">
+        <div class="box-content">
+            <div>
+                <h3>💵 Tithe (Zaka)</h3>
+                <p>Monitor and manage tithe payments.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- Contributions Box -->
+    <a href="{% url 'accountant_special_contribution_list' %}" class="finance-box contributions-box">
+        <div class="box-content">
+            <div>
+                <h3>🏦 Special Contributions</h3>
+                <p>Handle special church contributions.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- Facilities Box -->
+    <a href="{% url 'accountant_facility_renting_list' %}" class="finance-box facilities-box">
+        <div class="box-content">
+            <div>
+                <h3>🏠 Facilities Renting</h3>
+                <p>Manage church facilities and assets renting.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+</div>
+
+<!-- 🚀 iPhone-Like Styling -->
+<style>
+    /* 🌍 General Layout */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* 💵 Finance Dashboard Title */
+    .finance-title {
+        font-size: 26px;
+        font-weight: bold;
+        margin: 70px 0 20px 0; /* Increased top margin to account for topbar */
+    }
+
+    /* 📊 Finance Grid */
+    .finance-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    /* 📦 Box Styling */
+    .finance-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 320px;
+        height: 100px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 15px 20px;
+        border-radius: 15px;
+        color: white;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    /* 🎨 Unique Box Colors */
+    .offerings-box {
+        background: linear-gradient(130deg, #FFD700, #DAA520); /* Gold */
+    }
+
+    .tithe-box {
+        background: linear-gradient(130deg, #4CAF50, #388E3C); /* Green */
+    }
+
+    .contributions-box {
+        background: linear-gradient(130deg, #2196F3, #1976D2); /* Blue */
+    }
+
+    .facilities-box {
+        background: linear-gradient(130deg, #FF5733, #C70039); /* Red */
+    }
+
+    /* 🏹 More Info Arrow */
+    .box-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .more-info {
+        font-size: 24px;
+        transition: transform 0.2s ease;
+    }
+
+    /* 🏠 Hover Effects */
+    .finance-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .finance-box:hover .more-info {
+        transform: translateX(5px);
+    }
+
+    /* 📱 Responsive Design */
+    @media screen and (max-width: 600px) {
+        .finance-box {
+            width: 90%;
+        }
+    }
+</style>
+
+{% endblock %}

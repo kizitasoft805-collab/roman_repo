@@ -1,0 +1,45 @@
+{% if special_contributions_data %}
+    <h3>🏆 Special Contributions Overview (Current Year)</h3>
+    <canvas id="specialContributionsChart"></canvas>
+    
+    <p id="specialContributionsAnalysis"></p>
+
+    <!-- Include Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Parse JSON data from Django
+        const specialData = JSON.parse('{{ special_contributions_data|safe }}');
+
+        if (specialData.labels.length > 0) {
+            const ctx = document.getElementById('specialContributionsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: specialData.labels,
+                    datasets: [{
+                        label: 'Total Amount (TZS)',
+                        data: specialData.data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Display analysis
+            document.getElementById("specialContributionsAnalysis").innerHTML = `<strong>${specialData.analysis}</strong>`;
+        } else {
+            document.getElementById("specialContributionsAnalysis").innerHTML = "<p>No Special Contributions data available for the current year.</p>";
+        }
+    </script>
+{% else %}
+    <p>No Special Contributions data available for the current year.</p>
+{% endif %}

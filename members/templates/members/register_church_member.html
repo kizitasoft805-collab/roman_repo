@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church Member Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+        }
+        .emoji { font-size: 1.5rem; }
+        .form-group label { font-weight: bold; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea,
+        .form-group .file-input {
+            border: none;
+            border-radius: 9999px;
+            padding: 12px;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.2s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus,
+        .form-group .file-input:focus {
+            outline: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .register-button {
+            border-radius: 9999px;
+            max-width: 200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-black to-yellow-300 flex items-center justify-center min-h-screen">
+    <div class="w-screen p-0">
+        <h2 class="text-2xl font-bold text-blue-600 mb-6 flex items-center justify-center">
+            <span class="notranslate emoji">👥</span> Church Member Registration
+        </h2>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="text-green-600 mb-4 text-center">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data" class="w-full mx-0 space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group px-4">
+                    <label for="{{ field.id_for_label }}" class="block text-white">
+                        {{ field.label }} {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p class="text-red-500 text-sm text-center">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="register-button bg-blue-600 text-white flex items-center gap-2 hover:bg-blue-700">
+                <span class="notranslate emoji">✅</span> Register
+            </button>
+        </form>
+    </div>
+</body>
+</html>

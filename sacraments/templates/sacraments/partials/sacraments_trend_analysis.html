@@ -1,0 +1,88 @@
+{% if sacraments_trend_data %}
+    <h3>
+        ✝️ Sacraments Trend Analysis
+        <button id="downloadSacramentsTrendChart" style="background: none; border: none; cursor: pointer;">
+            📥 Download Graph
+        </button>
+    </h3>
+
+    <!-- Responsive Container for the Chart -->
+    <div class="sacraments-trend-chart-wrapper">
+        <canvas id="sacramentsTrendChart"></canvas>
+    </div>
+    
+    <p id="sacramentsTrendAnalysis"></p>
+
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Limit the chart size on larger screens */
+        .sacraments-trend-chart-wrapper {
+            max-width: 700px; /* Adjust as needed */
+            margin: 0 auto;   /* Center the chart */
+        }
+
+        /* On smaller screens, let it expand to the full width */
+        @media screen and (max-width: 600px) {
+            .sacraments-trend-chart-wrapper {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        // Parse JSON data from Django
+        const sacramentsTrendData = JSON.parse('{{ sacraments_trend_data|safe }}');
+
+        let sacramentsTrendChart;  // Store Chart.js instance globally
+
+        if (sacramentsTrendData.labels.length > 0) {
+            const ctx = document.getElementById('sacramentsTrendChart').getContext('2d');
+
+            sacramentsTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: sacramentsTrendData.labels,
+                    datasets: [{
+                        label: 'Total Members',
+                        data: sacramentsTrendData.data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            document.getElementById("sacramentsTrendAnalysis").innerHTML = `<strong>${sacramentsTrendData.analysis}</strong>`;
+        } else {
+            document.getElementById("sacramentsTrendAnalysis").innerHTML = `<p>No sacramental data available.</p>`;
+        }
+
+        // Function to Download Chart as Image
+        document.getElementById("downloadSacramentsTrendChart").addEventListener("click", function() {
+            if (sacramentsTrendChart) {
+                const link = document.createElement('a');
+                link.href = document.getElementById('sacramentsTrendChart').toDataURL('image/png');
+                link.download = 'Sacraments_Trend_Analysis.png';
+                link.click();
+            }
+        });
+    </script>
+{% else %}
+    <p>No sacramental data available.</p>
+{% endif %}

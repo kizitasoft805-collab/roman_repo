@@ -1,0 +1,161 @@
+{% extends 'secretary_base.html' %}
+
+{% block content %}
+<!-- 🔧 Church Settings Header -->
+<h2 class="settings-title">⛪ Church Settings</h2>
+
+<!-- ⚙️ Settings Grid -->
+<div class="settings-grid">
+    <!-- ⏳ Church Years Box -->
+    <a href="{% url 'secretary_year_list' %}" class="settings-box years-box">
+        <div class="box-content">
+            <div>
+                <h3>🕰️ Church Years</h3>
+                <p>Manage different years of church activities.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- 🏠 Church Communities Box -->
+    <a href="{% url 'secretary_community_list' %}" class="settings-box communities-box">
+        <div class="box-content">
+            <div>
+                <h3>🙏 Church Communities</h3>
+                <p>Organize church communities and small groups.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- 📌 Church Zones Box -->
+    <a href="{% url 'secretary_zone_list' %}" class="settings-box zones-box">
+        <div class="box-content">
+            <div>
+                <h3>🗺️ Church Zones</h3>
+                <p>Manage different church zones and regions.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- 📍 Church Location Box -->
+    <a href="{% url 'secretary_location_list' %}" class="settings-box location-box">
+        <div class="box-content">
+            <div>
+                <h3>📍 Church Location</h3>
+                <p>Create and manage church locations.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+
+    <!-- ✝️ Apostolic Movements Box (NEW) -->
+    <a href="{% url 'secretary_apostolic_movement_list' %}" class="settings-box movements-box">
+        <div class="box-content">
+            <div>
+                <h3>✝️ Apostolic Movements</h3>
+                <p>Manage prayer groups, charity organizations, and more.</p>
+            </div>
+            <span class="more-info">➡️</span>
+        </div>
+    </a>
+</div>
+
+<!-- 🚀 iPhone-Like Styling -->
+<style>
+    /* 🌍 General Layout */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* 🔧 Settings Title */
+    .settings-title {
+        font-size: 26px;
+        font-weight: bold;
+        margin: 70px 0 20px 0; /* Increased top margin to account for topbar (60px + 10px spacing) */
+    }
+
+    /* ⚙️ Settings Grid */
+    .settings-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    /* 📦 Box Styling */
+    .settings-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 320px;
+        height: 100px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 15px 20px;
+        border-radius: 15px;
+        color: white;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    /* 🎨 Unique Box Colors */
+    .years-box {
+        background: linear-gradient(130deg, #FF9800, #F57C00); /* Orange */
+    }
+
+    .communities-box {
+        background: linear-gradient(130deg, #4CAF50, #388E3C); /* Green */
+    }
+
+    .zones-box {
+        background: linear-gradient(130deg, #2196F3, #1976D2); /* Blue */
+    }
+
+    .location-box {
+        background: linear-gradient(130deg, #9C27B0, #7B1FA2); /* Purple */
+    }
+
+    .movements-box {
+        background: linear-gradient(130deg, #D32F2F, #B71C1C); /* Red */
+    }
+
+    /* 🏹 More Info Arrow */
+    .box-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .more-info {
+        font-size: 24px;
+        transition: transform 0.2s ease;
+    }
+
+    /* 🏠 Hover Effects */
+    .settings-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .settings-box:hover .more-info {
+        transform: translateX(5px);
+    }
+
+    /* 📱 Responsive Design */
+    @media screen and (max-width: 600px) {
+        .settings-box {
+            width: 90%;
+        }
+    }
+</style>
+{% endblock %}

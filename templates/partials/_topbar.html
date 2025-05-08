@@ -1,0 +1,164 @@
+{% load static %}
+
+<nav class="navbar" id="topbar">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-nowrap">
+
+        <!-- Left Side: Church Logo -->
+        <div class="d-flex align-items-center">
+            <img src="{% static 'images/church.png' %}" alt="Church Logo" width="40" height="40" class="rounded-circle shadow-sm">
+            <span class="cms-title ms-2">CMS</span>
+        </div>
+
+        <!-- Center: Scrolling Marquee Message -->
+        <div class="marquee-container">
+            <div class="marquee">
+                🌊 Welcome to the Church Management System! Stay connected with updates. ❤️ Like, 🔄 Share, and 💬 Comment! 🙏
+            </div>
+        </div>
+
+        <!-- Right Side: Dark Mode Toggle Button -->
+        <button class="btn btn-sm btn-dark-mode shadow-sm" id="darkModeToggle">🌙</button>
+
+    </div>
+</nav>
+
+<style>
+    /* General Navbar Styling */
+    #topbar {
+        padding: 10px 15px;
+        background: linear-gradient(130deg, #0f3443, #34e89e); /* Oceanic deep gradient */
+        color: white;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+    }
+
+    /* Church Management System (CMS) Title */
+    .cms-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: white;
+    }
+
+    /* Marquee Scrolling Message */
+    .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        flex-grow: 1;
+        max-width: 65%;
+        text-align: center;
+    }
+
+    .marquee {
+        display: inline-block;
+        padding-left: 100%;
+        animation: scrollText 10s linear infinite;
+        font-weight: bold;
+        color: #f8f9fa;
+    }
+
+    @keyframes scrollText {
+        from { transform: translateX(0%); }
+        to { transform: translateX(-100%); }
+    }
+
+    /* Dark Mode Toggle Button - Sleek & Small */
+    .btn-dark-mode {
+        border-radius: 50%;
+        font-size: 14px;
+        padding: 6px 8px;
+        width: 35px;
+        height: 35px;
+        text-align: center;
+        line-height: 1;
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease-in-out, transform 0.2s;
+    }
+
+    .btn-dark-mode:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.08);
+    }
+
+    /* Dark Mode Styles */
+    .dark-mode {
+        background-color: #121212;
+        color: white;
+    }
+
+    .dark-mode #topbar {
+        background: linear-gradient(130deg, #2c3e50, #1c2833);
+        box-shadow: none;
+    }
+
+    .dark-mode .marquee {
+        color: #f1c40f;
+    }
+
+    .dark-mode .btn-dark-mode {
+        border-color: white;
+        color: white;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .dark-mode .btn-dark-mode:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* RESPONSIVE FIXES */
+    @media (max-width: 992px) {
+        .marquee-container {
+            max-width: 55%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .marquee-container {
+            max-width: 50%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .marquee-container {
+            max-width: 45%;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const topbar = document.getElementById('topbar');
+
+        // Load Dark Mode Preference from Local Storage
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            enableDarkMode();
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            topbar.classList.add('navbar-dark');
+            darkModeToggle.innerHTML = '☀️';
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            topbar.classList.remove('navbar-dark');
+            darkModeToggle.innerHTML = '🌙';
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    });
+</script>

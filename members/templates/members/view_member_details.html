@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+        }
+        .emoji { font-size: 1.5rem; }
+        .action-button {
+            border-radius: 9999px;
+            max-width: 200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-black to-yellow-300 flex items-center justify-center min-h-screen">
+    <div class="w-screen p-0">
+        <h2 class="text-2xl font-bold text-blue-600 mb-6 flex items-center justify-center">
+            <span class="notranslate emoji">👤</span> Review your Details, {{ member.full_name }}, you will be able to update them when approved
+        </h2>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="text-green-600 mb-4 text-center">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 px-4">
+            <p class="text-white"><strong>Full Name:</strong> {{ member.full_name }}</p>
+            <p class="text-white"><strong>Date of Birth:</strong> {{ member.date_of_birth }}</p>
+            <p class="text-white"><strong>Gender:</strong> {{ member.gender }}</p>
+            <p class="text-white"><strong>Phone Number:</strong> {{ member.phone_number }}</p>
+            <p class="text-white"><strong>Email:</strong> {{ member.email|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Address:</strong> {{ member.address }}</p>
+            <p class="text-white"><strong>Community:</strong> {{ member.community|default:"Not assigned" }}</p>
+            <p class="text-white"><strong>Apostolic Movement:</strong> {{ member.apostolic_movement|default:"Not assigned" }}</p>
+            <p class="text-white"><strong>Movement Leader:</strong> {{ member.is_the_member_a_leader_of_the_movement|yesno:"Yes,No" }}</p>
+            <p class="text-white"><strong>Baptized:</strong> {{ member.is_baptised|yesno:"Yes,No" }}</p>
+            <p class="text-white"><strong>Baptism Date:</strong> {{ member.date_of_baptism|default:"Not provided" }}</p>
+            <p class="text-white"><strong>First Communion:</strong> {{ member.has_received_first_communion|yesno:"Yes,No" }}</p>
+            <p class="text-white"><strong>Communion Date:</strong> {{ member.date_of_communion|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Confirmed:</strong> {{ member.is_confirmed|yesno:"Yes,No" }}</p>
+            <p class="text-white"><strong>Confirmation Date:</strong> {{ member.date_confirmed|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Married:</strong> {{ member.is_married|yesno:"Yes,No" }}</p>
+            <p class="text-white"><strong>Marital Status:</strong> {{ member.marital_status }}</p>
+            <p class="text-white"><strong>Marriage Date:</strong> {{ member.date_of_marriage|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Spouse Name:</strong> {{ member.spouse_name|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Number of Children:</strong> {{ member.number_of_children|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Job:</strong> {{ member.job }}</p>
+            <p class="text-white"><strong>Talent:</strong> {{ member.talent|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Services:</strong> {{ member.services|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Emergency Contact Name:</strong> {{ member.emergency_contact_name }}</p>
+            <p class="text-white"><strong>Emergency Contact Phone:</strong> {{ member.emergency_contact_phone }}</p>
+            <p class="text-white"><strong>Disability:</strong> {{ member.disability|default:"Not provided" }}</p>
+            <p class="text-white"><strong>Special Interests:</strong> {{ member.special_interests|default:"Not provided" }}</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-4 px-4">
+            <a href="{% url 'login' %}" class="action-button bg-green-600 text-white flex items-center gap-2 hover:bg-green-700">
+                <span class="notranslate emoji">✅</span> Details Are Fine
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+        }
+        .emoji { font-size: 1.5rem; }
+        .agree-button {
+            border-radius: 9999px;
+            max-width: 200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-black to-yellow-300 flex items-center justify-center min-h-screen">
+    <div class="w-screen p-0">
+        <h2 class="text-3xl font-bold text-green-600 mb-6 flex items-center justify-center">
+            <span class="notranslate emoji">🎉</span> Congratulations, {{ member.full_name }}!
+        </h2>
+        <p class="text-white mb-4 px-4 text-center">
+            Welcome to our church community! Your registration has been successfully submitted and is now pending admin approval. Once approved, you will receive a confirmation message with your unique Member ID ({{ member.member_id }}). You can use this ID to request an account, change your username, or update your password.
+        </p>
+        <p class="text-white mb-6 px-4 text-center">
+            Please review and agree to our Terms and Conditions below to proceed.
+        </p>
+        <h3 class="text-xl font-bold text-blue-600 mb-4 text-center">Terms and Conditions</h3>
+        <div class="mb-6 px-4">
+            <p class="text-white mb-2">As a member of our Church Management System, you agree to adhere to the following policies:</p>
+            <ul class="list-disc pl-6 text-white space-y-2">
+                <li><strong>Respectful Communication</strong>: All posts, comments, and messages must be respectful, kind, and aligned with Christian values. Avoid offensive, discriminatory, or inappropriate content.</li>
+                <li><strong>Content Moderation</strong>: Posts and comments are subject to review by administrators. Inappropriate content will be removed, and repeated violations may result in account suspension.</li>
+                <li><strong>Privacy and Confidentiality</strong>: Do not share personal or sensitive information about other members without their consent. Respect the privacy of all community members.</li>
+                <li><strong>Account Security</strong>: Keep your login credentials secure and do not share them with others. Report any suspicious activity to the administrators immediately.</li>
+                <li><strong>Participation in Activities</strong>: Engage in church activities and services with integrity and commitment. Notify leaders if you cannot fulfill assigned roles.</li>
+                <li><strong>Compliance with Church Policies</strong>: Adhere to all church rules and guidelines, including those related to events, donations, and community involvement.</li>
+            </ul>
+        </div>
+        <form method="POST" action="{% url 'agree_to_terms' member_id=member.id %}">
+            {% csrf_token %}
+            <button type="submit" class="agree-button bg-green-600 text-white flex items-center gap-2 hover:bg-green-700">
+                <span class="notranslate emoji">✅</span> I Agree
+            </button>
+        </form>
+    </div>
+</body>
+</html>

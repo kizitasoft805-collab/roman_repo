@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- 🏛️ Admin Dashboard Header -->
+{% include 'accounts/partials/header.html' %}
+
+<!-- Pending Members Notification Bar -->
+{% if pending_members_count > 0 %}
+<div id="pending-members-bar" style="
+    background: linear-gradient(130deg, #ff9800, #f57c00);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+">
+    <p style="
+        font-size: 16px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+    ">
+        ⚠️ There are {{ pending_members_count }} pending members, please go to <a href="{% url 'pending_church_members' %}" style="color: #bbdefb; text-decoration: underline;">members section</a> & approve them. If no need to refer their details, you can approve them here:
+    </p>
+    <div id="pending-members-list" style="
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 15px;
+        align-items: center;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    ">
+        {% for member in pending_members %}
+            <div id="member-{{ member.pk }}" style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: rgba(255, 255, 255, 0.1);
+                padding: 8px 12px;
+                border-radius: 8px;
+                flex: 0 0 auto;
+                max-width: 300px;
+            ">
+                <span style="
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                ">{{ member.full_name }}</span>
+                <button onclick="approveMemberFromDashboard({{ member.pk }})" style="
+                    background: #4CAF50;
+                    color: white;
+                    border: none;
+                    padding: 5px 10px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    font-size: 14px;
+                    transition: background 0.3s ease;
+                    flex: 0 0 auto;
+                " onmouseover="this.style.background='#388E3C'" onmouseout="this.style.background='#4CAF50'">
+                    Approve
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- 📊 Dashboard Sections -->
+{% include 'accounts/partials/dashboard_boxes.html' %}
+
+<!-- 📊 Graphs Grid Layout (Two per Row) -->
+<div class="dashboard-graphs-grid">
+    <div class="graph-container">{% include 'accounts/partials/general_finance_graph.html' %}</div>
+    <div class="graph-container">{% include 'accounts/partials/general_sacraments_analysis.html' %}</div>
+
+    <div class="graph-container">{% include 'accounts/partials/general_properties_analysis.html' %}</div>
+    <div class="graph-container">{% include 'accounts/partials/account_completion_analysis.html' %}</div>
+
+    <div class="graph-container">{% include 'accounts/partials/leaders_distribution_analysis.html' %}</div>
+    <div class="graph-container">{% include 'accounts/partials/members_distribution_analysis.html' %}</div>
+
+    <div class="graph-container">{% include 'accounts/partials/general_data_analysis.html' %}</div>
+</div>
+
+<!-- 🚀 Dashboard Styling -->
+<style>
+    /* 📊 Grid Layout for Graphs */
+    .dashboard-graphs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Two per row */
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    /* 🖼 Graph Containers with Separation */
+    .graph-container {
+        padding: 20px 0;
+        border-bottom: 2px solid #ddd; /* Separator Line Between Graphs */
+    }
+
+    /* 📱 Responsive Design */
+    @media screen and (max-width: 1024px) {
+        .dashboard-graphs-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } /* Adjust for tablets */
+    }
+
+    @media screen and (max-width: 768px) {
+        .dashboard-graphs-grid { grid-template-columns: 1fr; } /* One per row on small screens */
+        .graph-container { border-bottom: 1px solid #ddd; } /* Lighter separators on mobile */
+    }
+
+    /* Responsive Pending Members Bar */
+    @media screen and (max-width: 768px) {
+        #pending-members-bar {
+            padding: 10px;
+        }
+        #pending-members-list {
+            flex-wrap: nowrap; /* Keep nowrap for horizontal scrolling */
+        }
+    }
+</style>
+
+<!-- JavaScript for AJAX Approval -->
+<script>
+    function approveMemberFromDashboard(memberId) {
+        const confirmed = confirm("Are you sure you want to approve this member? Please ensure this is a valid member of the church and has entered valid details.");
+        if (confirmed) {
+            fetch(`/members/approve/${memberId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const memberDiv = document.getElementById(`member-${memberId}`);
+                    if (memberDiv) {
+                        memberDiv.remove(); // Remove the member from the list
+                        const remainingMembers = document.querySelectorAll('#pending-members-list > div').length;
+                        if (remainingMembers === 0) {
+                            document.getElementById('pending-members-bar').remove(); // Remove the bar if no members remain
+                        }
+                    }
+                } else {
+                    alert('Failed to approve member: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while approving the member.');
+            });
+        }
+    }
+</script>
+{% endblock %}

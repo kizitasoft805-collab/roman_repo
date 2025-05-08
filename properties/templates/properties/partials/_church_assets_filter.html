@@ -1,0 +1,67 @@
+<!-- 🔍 Search Form -->
+<div class="search-form" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+    <!-- Filter by Name -->
+    <input type="text" id="searchName" placeholder="🔍 Search by name..." 
+           style="width: 100%; padding: 12px; border-radius: 25px; border: 1px solid #ccc; font-size: 14px; text-align: center;">
+
+    <!-- Filter by Asset Type -->
+    <select id="typeFilter"
+            style="width: 100%; padding: 12px; border-radius: 25px; border: 1px solid #ccc; font-size: 14px; text-align: center;">
+        <option value="all">📂 Filter by Type</option>
+        {% for type, label in church_assets.model.ASSET_TYPE_CHOICES %}
+            <option value="{{ type }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- ✅ New Filter by Status -->
+    <select id="statusFilter"
+            style="width: 100%; padding: 12px; border-radius: 25px; border: 1px solid #ccc; font-size: 14px; text-align: center;">
+        <option value="all">📂 Filter by Status</option>
+        {% for sValue, sLabel in church_assets.model.STATUS_CHOICES %}
+            <option value="{{ sValue }}">{{ sLabel }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<!-- JavaScript for Real-Time Filtering -->
+<script>
+    function filterChurchAssets() {
+        let nameFilter = document.getElementById("searchName").value.toLowerCase();
+        let typeFilter = document.getElementById("typeFilter").value;
+        let statusFilter = document.getElementById("statusFilter").value; // ✅ Read status
+
+        let assets = document.querySelectorAll(".church-asset-row");
+
+        let totalQuantity = 0;
+        let totalValue = 0;
+
+        assets.forEach(asset => {
+            let name = asset.getAttribute("data-name").toLowerCase();
+            let type = asset.getAttribute("data-type");
+            let status = asset.getAttribute("data-status");  // ✅ Access status from row
+
+            // Evaluate each filter
+            let showByName  = name.includes(nameFilter);
+            let showByType  = (typeFilter === "all" || type === typeFilter);
+            let showByStatus = (statusFilter === "all" || status === statusFilter);
+
+            // If all filter conditions are satisfied, show this row
+            if (showByName && showByType && showByStatus) {
+                asset.style.display = "table-row";
+                totalQuantity += parseInt(asset.getAttribute("data-quantity"));
+                totalValue += parseFloat(asset.getAttribute("data-value"));
+            } else {
+                asset.style.display = "none";
+            }
+        });
+
+        // Update total quantity and value in your template
+        document.getElementById("totalQuantity").textContent = totalQuantity;
+        document.getElementById("totalValue").textContent = "TZS " + totalValue.toLocaleString();
+    }
+
+    // ✅ Attach event listeners
+    document.getElementById("searchName").addEventListener("input", filterChurchAssets);
+    document.getElementById("typeFilter").addEventListener("change", filterChurchAssets);
+    document.getElementById("statusFilter").addEventListener("change", filterChurchAssets);
+</script>

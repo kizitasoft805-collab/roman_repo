@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA Manifest & Theme -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <link rel="icon" href="{% static 'images/church.png' %}" type="image/png">
+    <meta name="theme-color" content="#007bff">
+
+    <title>{% block title %}Django Project{% endblock title %}</title>
+
+    <!-- Global Styles -->
+    {% include 'partials/styles.html' %}
+    {% block styles %}{% endblock styles %}
+</head>
+<body>
+    <!-- Topbar with Google Translate -->
+    {% block topbar %}
+        {% include 'partials/topbar.html' %}
+    {% endblock topbar %}
+
+    <div class="container">
+        <!-- Main Content -->
+        {% block content %}{% endblock content %}
+    </div>
+
+    <!-- Bottombars (Arrow icon above former topbar) -->
+    {% block bottombar %}
+        {% include 'partials/bottombar.html' %}
+        {% include 'partials/bottombar1.html' %}
+    {% endblock bottombar %}
+
+    <!-- Add to Home Screen Button -->
+    <button id="installButton" style="
+        display: none;
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        background-color: #007bff;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        cursor: pointer;
+        font-size: 14px;
+        z-index: 9999;
+        transition: background 0.3s;
+    ">📲 Add to Home Screen</button>
+
+    <!-- Global Scripts -->
+    {% include 'partials/scripts.html' %}
+
+    <!-- PWA Service Worker & Add to Home Screen Logic -->
+    {% block scripts %}
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('{% static "service-worker.js" %}')
+                        .then(function(registration) {
+                            console.log('✅ Service Worker registered:', registration.scope);
+                        })
+                        .catch(function(err) {
+                            console.log('❌ Service Worker registration failed:', err);
+                        });
+                });
+            }
+
+            let deferredPrompt;
+            const installButton = document.getElementById('installButton');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installButton.style.display = 'block';
+            });
+
+            installButton.addEventListener('click', () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('✅ App installed successfully.');
+                        } else {
+                            console.log('❌ App installation dismissed.');
+                        }
+                        installButton.style.display = 'none';
+                        deferredPrompt = null;
+                    });
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                console.log('📲 App is already installed!');
+                installButton.style.display = 'none';
+            });
+
+            // Dark Mode Logic
+            const applyDarkModePreference = () => {
+                const savedMode = localStorage.getItem('darkMode');
+                const isDarkMode = savedMode === 'true';
+
+                document.documentElement.style.setProperty(
+                    '--background-color',
+                    isDarkMode ? '#121212' : '#fff'
+                );
+                document.documentElement.style.setProperty(
+                    '--text-color',
+                    isDarkMode ? '#fff' : '#000'
+                );
+                document.documentElement.style.setProperty(
+                    '--topbar-background',
+                    isDarkMode ? 'linear-gradient(130deg, #333, #222)' : 'linear-gradient(130deg, #007bff, #0056d2)'
+                );
+                document.documentElement.style.setProperty(
+                    '--topbar-text-color',
+                    isDarkMode ? '#fff' : '#fff'
+                );
+                document.documentElement.style.setProperty(
+                    '--bottombar-background',
+                    isDarkMode ? 'linear-gradient(130deg, #333, #222)' : 'linear-gradient(130deg, #007bff, #0056d2)'
+                );
+                document.documentElement.style.setProperty(
+                    '--bottombar-text-color',
+                    isDarkMode ? '#fff' : '#fff'
+                );
+
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) {
+                    darkModeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+                }
+            };
+
+            applyDarkModePreference();
+
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('click', () => {
+                    const currentMode = localStorage.getItem('darkMode') === 'true';
+                    const newMode = !currentMode;
+
+                    localStorage.setItem('darkMode', newMode);
+                    applyDarkModePreference();
+                });
+            }
+        </script>
+    {% endblock scripts %}
+
+    <!-- Container Styling -->
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 110px);
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 10px;
+                min-height: calc(100vh - 100px);
+            }
+        }
+    </style>
+</body>
+</html>

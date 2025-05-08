@@ -1,0 +1,45 @@
+{% if offerings_data %}
+    <h3>📊 Offerings Trend (Current Year)</h3>
+    <canvas id="offeringsTrendChart"></canvas>
+    
+    <p id="offeringsAnalysis"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Parse JSON data from Django
+        const offeringsData = JSON.parse('{{ offerings_data|safe }}');
+
+        if (offeringsData.labels.length > 0) {
+            const ctx = document.getElementById('offeringsTrendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: offeringsData.labels,
+                    datasets: [{
+                        label: 'Total Offerings (TZS)',
+                        data: offeringsData.data,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Display analysis
+            document.getElementById("offeringsAnalysis").innerHTML = `<strong>${offeringsData.analysis}</strong>`;
+        } else {
+            document.getElementById("offeringsAnalysis").innerHTML = `<p>No offerings data available for the current year.</p>`;
+        }
+    </script>
+{% else %}
+    <p>No offerings data available for the current year.</p>
+{% endif %}

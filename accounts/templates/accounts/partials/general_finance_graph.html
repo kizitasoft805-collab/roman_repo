@@ -1,0 +1,77 @@
+{% if general_finance_data %}
+    <h3>
+        📊 General Finance Analysis (Current Year)
+        <button id="downloadFinanceChart" style="background: none; border: none; cursor: pointer;">
+            📥 Download Graph
+        </button>
+    </h3>
+    
+    <canvas id="generalFinanceChart"></canvas>
+    
+    <p id="financeAnalysis"></p>
+
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Parse JSON data from Django
+        const financeData = JSON.parse('{{ general_finance_data|safe }}');
+
+        let financeChart;  // Store Chart.js instance globally
+
+        if (financeData.labels.length > 0) {
+            const ctx = document.getElementById('generalFinanceChart').getContext('2d');
+
+            financeChart = new Chart(ctx, {
+                type: 'bar', // Combined bar and line chart
+                data: {
+                    labels: financeData.labels,
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'Total Amount (TZS)',
+                            data: financeData.data,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            type: 'line',
+                            label: 'Trend Line',
+                            data: financeData.data,
+                            backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            borderWidth: 2,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Display analysis
+            document.getElementById("financeAnalysis").innerHTML = `<strong>${financeData.analysis}</strong>`;
+        } else {
+            document.getElementById("financeAnalysis").innerHTML = `<p>No financial data available for the current year.</p>`;
+        }
+
+        // Function to Download Chart as Image
+        document.getElementById("downloadFinanceChart").addEventListener("click", function() {
+            if (financeChart) {
+                const link = document.createElement('a');
+                link.href = document.getElementById('generalFinanceChart').toDataURL('image/png');
+                link.download = 'General_Finance_Analysis.png';
+                link.click();
+            }
+        });
+    </script>
+{% else %}
+    <p>No financial data available for the current year.</p>
+{% endif %}

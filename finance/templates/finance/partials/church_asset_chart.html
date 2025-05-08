@@ -1,0 +1,45 @@
+{% if asset_finance_data %}
+    <h3>🏛️ Church Asset Financial Overview (Current Year)</h3>
+    <canvas id="churchAssetChart"></canvas>
+    
+    <p id="assetAnalysis"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Parse JSON data from Django
+        const assetData = JSON.parse('{{ asset_finance_data|safe }}');
+
+        // If there's data, generate the chart
+        if (assetData.labels.length > 0) {
+            const ctx = document.getElementById('churchAssetChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: assetData.labels,
+                    datasets: [{
+                        label: 'Total Amount (TZS)',
+                        data: assetData.data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Display analysis
+            document.getElementById("assetAnalysis").innerHTML = `<strong>${assetData.analysis}</strong>`;
+        } else {
+            document.getElementById("assetAnalysis").innerHTML = `<p>No asset financial data available for the current year.</p>`;
+        }
+    </script>
+{% else %}
+    <p>No asset financial data available for the current year.</p>
+{% endif %}

@@ -1,0 +1,62 @@
+<div class="topbar">
+    <!-- Google Translate Widget -->
+    <div id="google_translate_element"></div>
+</div>
+
+<!-- Google Translate Script -->
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'af,am,ar,as,az,be,bg,bn,bs,ca,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,fy,ga,gd,gl,gu,ha,he,hi,hr,hu,hy,ia,ig,is,it,ja,jw,ka,kk,km,kn,ko,ku,ky,la,lb,lo,lt,lv,mg,mi,mk,ml,mn,mr,ms,mt,my,ne,nl,no,ny,pa,pl,ps,pt,ro,ru,sd,si,sk,sl,sm,sn,so,sq,sr,st,su,sv,sw,ta,te,tg,th,tk,tl,tn,tr,tt,tw,uk,ur,uz,vi,xh,yi,yo,zh-CN,zh-TW,zu',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<style>
+    :root {
+        --topbar-background: linear-gradient(130deg, #007bff, #0056d2);
+        --topbar-text-color: #fff;
+    }
+
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: var(--topbar-background, linear-gradient(130deg, #007bff, #0056d2));
+        color: var(--topbar-text-color, #fff);
+        padding: 10px 15px;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: flex-end;
+        height: 50px;
+        box-sizing: border-box;
+    }
+
+    #google_translate_element {
+        font-size: 14px;
+    }
+
+    body {
+        padding-top: 60px;
+    }
+
+    .goog-te-combo {
+        padding: 5px;
+        border-radius: 5px;
+        border: none;
+        background: #fff;
+        color: #333;
+        font-size: 14px;
+    }
+
+    @media screen and (max-width: 768px) {
+        body {
+            padding-top: 55px;
+        }
+    }
+</style>
