@@ -692,7 +692,13 @@ def accountant_upload_profile_picture(request):
 
     return render(request, 'accounts/accountant_upload_profile_picture.html')
 
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.urls import reverse
 
 def welcome_page(request):
+    # Check if any cookies are present
+    if request.COOKIES:
+        # Redirect to the login page if cookies exist
+        return redirect(reverse('login'))
+    # Render the welcome page if no cookies are present
     return render(request, 'accounts/welcome.html')

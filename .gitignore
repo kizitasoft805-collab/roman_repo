@@ -13,3 +13,9 @@ db.sqlite3
 
 # System
 .DS_Store
+kanisa/
+media/
+*.zip
+staticfiles/
+__pycache__/
+*.sqlite3

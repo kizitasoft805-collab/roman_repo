@@ -32,10 +32,10 @@ else:
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env.bool("DEBUG", default=True)
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "2167-197-250-130-239.ngrok-free.app"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "5b6303101938.ngrok-free.app"]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://2167-197-250-130-239.ngrok-free.app"
+    "https://5b6303101938.ngrok-free.app"
 ]
 
 # --------------------------

@@ -2,14 +2,14 @@
 <html>
 <head>
     {% load static %}
-    <title>Login</title>
+    <title>Login to Parish Mkwawa</title>
 
     <!-- Meta viewport for mobile responsiveness -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#FFB6C1" />
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
 
         /* RESET & BASE STYLES */
         html, body {
@@ -17,31 +17,24 @@
             padding: 0;
             min-height: 100vh;
             overflow-x: hidden;
+            overflow-y: auto;
         }
         body {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Inter";
-            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url("{% static 'images/church2.png' %}");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            padding: 10px 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             position: relative;
             opacity: 0;
-            animation: backgroundFadeIn 1.2s ease forwards;
+            animation: backgroundFadeIn 1s ease forwards;
         }
         @keyframes backgroundFadeIn {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
 
         /* STAR ANIMATION */
@@ -49,126 +42,74 @@
             position: absolute;
             width: 2px;
             height: 2px;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 50%;
-            animation: twinkling 5s infinite linear;
+            animation: twinkling 4s infinite ease-in-out;
+            contain: strict;
         }
+        .star:nth-child(odd) { width: 3px; height: 3px; }
+        .star:nth-child(even) { animation-duration: 6s; }
         @keyframes twinkling {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 0.8;
-            }
-            50% {
-                transform: translate(calc(50vw - 50%), calc(50vh - 50%)) scale(1.5);
-                opacity: 0.4;
-            }
-            100% {
-                transform: translate(calc(100vw - 100%), calc(100vh - 100%)) scale(1);
-                opacity: 0;
-            }
-        }
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        body::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-            background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==") repeat;
-            animation: starMovement 20s infinite linear;
-        }
-        @keyframes starMovement {
-            0% { background-position: 0 0; }
-            100% { background-position: calc(100vw - 100%) calc(100vh - 100%); }
+            0% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+            100% { opacity: 0.2; transform: scale(1); }
         }
 
         /* FORM CONTAINER */
         .form-container {
             width: 90%;
-            max-width: 500px;
+            max-width: 450px;
             text-align: center;
             opacity: 0;
-            transform: translateY(50px) scale(0.95);
-            animation: containerSlideIn 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            transform: translateY(30px);
+            animation: containerSlideIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.2s;
             position: relative;
             z-index: 1;
+            margin-top: 20px;
+            margin-bottom: 10px;
         }
         @keyframes containerSlideIn {
-            0% {
-                opacity: 0;
-                transform: translateY(50px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
         .form-container h2 {
-            margin-bottom: 20px;
-            font-weight: 600;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 28px;
             color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         /* CHURCH IMAGE */
         .church-image {
-            width: 100px;
-            margin-bottom: 20px;
+            width: 80px;
+            margin-bottom: 15px;
             border-radius: 50%;
             border: 2px solid #fff;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
             opacity: 0;
-            transform: translateY(-20px) scale(0.8);
-            animation: bounceIn 1s ease forwards 0.4s;
+            animation: bounceIn 0.8s ease forwards 0.4s;
         }
         @keyframes bounceIn {
-            0% {
-                opacity: 0;
-                transform: translateY(20px) scale(0.8);
-            }
-            50% {
-                opacity: 1;
-                transform: translateY(-10px) scale(1.1);
-            }
-            80% {
-                transform: translateY(5px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
         /* FORM FIELDS */
         .form-field {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             text-align: left;
-            position: relative;
+            opacity: 0;
             animation: fadeUp 0.6s ease forwards;
         }
-        .form-field:nth-child(1) { animation-delay: 0.4s; }
-        .form-field:nth-child(2) { animation-delay: 0.5s; }
-        .form-field:nth-child(3) { animation-delay: 0.6s; }
+        .form-field:nth-child(1) { animation-delay: 0.5s; }
+        .form-field:nth-child(2) { animation-delay: 0.6s; }
+        .form-field:nth-child(3) { animation-delay: 0.7s; }
 
         @keyframes fadeUp {
-            0% {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         .form-field label {
@@ -176,6 +117,7 @@
             margin-bottom: 5px;
             display: block;
             color: #fff;
+            font-size: 14px;
         }
 
         /* INPUT WRAPPER */
@@ -186,21 +128,24 @@
             background-color: #fff;
             border-radius: 999px;
             overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+        .input-wrapper:hover {
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
         }
 
         /* INPUT FIELD */
         .form-control {
             width: 100%;
-            padding: 12px 50px 12px 40px;
+            padding: 14px 50px 14px 40px; /* Increased padding for taller fields */
             border: none;
-            font-size: 16px;
+            font-size: 16px; /* Increased font size */
             outline: none;
             box-sizing: border-box;
-            transition: box-shadow 0.2s ease;
             background-color: transparent;
         }
         .form-control:focus {
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            box-shadow: inset 0 0 5px rgba(0, 123, 255, 0.5);
         }
 
         /* INPUT ICONS */
@@ -209,30 +154,29 @@
             top: 50%;
             transform: translateY(-50%);
             color: #666;
-            font-size: 20px;
+            font-size: 18px;
             z-index: 1;
+            transition: color 0.3s ease;
         }
-        .left-icon {
-            left: 12px;
-        }
-        .eye-icon {
-            right: 15px;
-            cursor: pointer;
-        }
+        .left-icon { left: 10px; }
+        .eye-icon { right: 12px; cursor: pointer; }
+        .eye-icon:hover { color: #007bff; }
 
         /* REMEMBER ME CHECKBOX + MESSAGE */
         .remember-field {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             cursor: pointer;
         }
         .checkbox-container {
             display: flex;
             align-items: center;
-            font-size: 14px;
+            font-size: 14px; /* Slightly larger */
             color: #fff;
+            transition: color 0.3s ease;
         }
+        .checkbox-container:hover { color: #ddd; }
         .checkbox-container input {
             margin-right: 8px;
         }
@@ -240,7 +184,7 @@
             display: none;
             font-size: 14px;
             color: #fff;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             text-align: left;
             opacity: 0;
             transition: opacity 0.3s ease;
@@ -251,44 +195,40 @@
             animation: slideFromLeft 0.6s ease forwards;
         }
         @keyframes slideFromLeft {
-            0% {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
         }
 
         /* BUTTON BASE */
         .button {
             width: 100%;
-            padding: 12px;
+            padding: 14px; /* Increased padding for taller buttons */
             margin-top: 10px;
             border: none;
             border-radius: 999px;
-            font-size: 16px;
+            font-size: 16px; /* Increased font size */
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            transition: all 0.3s ease;
             text-decoration: none;
             user-select: none;
+            opacity: 0;
             animation: fadeUp 0.6s ease forwards;
         }
-        .login-button { animation-delay: 0.7s; }
-        .posts-button { animation-delay: 0.8s; }
-        .signup-button { animation-delay: 0.9s; }
+        .login-button { animation-delay: 0.8s; }
+        .posts-button { animation-delay: 0.9s; }
+        .signup-button { animation-delay: 1.0s; }
 
         /* HOVER & ACTIVE STATES FOR BUTTONS */
         .button:hover {
-            transform: scale(1.02);
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
         }
         .button:active {
-            transform: scale(0.98);
+            transform: scale(0.95);
         }
 
         /* SPECIFIC BUTTON COLORS */
@@ -296,35 +236,23 @@
             background-color: #007bff;
             color: #fff;
         }
-        .login-button:hover {
-            background-color: #0069d9;
-        }
-        .login-button:active {
-            background-color: #005dc1;
-        }
+        .login-button:hover { background-color: #0056b3; }
         .posts-button {
             background-color: #28a745;
             color: #fff;
         }
-        .posts-button:hover {
-            background-color: #218838;
-        }
+        .posts-button:hover { background-color: #1e7e34; }
         .signup-button {
             background-color: #ff9800;
             color: #fff;
         }
-        .signup-button:hover {
-            background-color: #e68900;
-        }
-        .signup-button:active {
-            background-color: #cc7a00;
-        }
+        .signup-button:hover { background-color: #e68a00; }
 
         /* SPINNER */
         .spinner {
             display: inline-block;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             border: 2px solid #fff;
             border-radius: 50%;
             border-top-color: #007bff;
@@ -338,7 +266,7 @@
 
         /* ERROR MESSAGE */
         .error-message {
-            color: #ffcccc;
+            color: #ff6666;
             font-weight: 500;
             margin-bottom: 10px;
             animation: shake 0.4s ease;
@@ -354,39 +282,40 @@
 
         /* LINKS FOR REQUEST ACCOUNT & FORGOT PASSWORD */
         .login-links {
-            margin-top: 15px;
+            margin-top: 10px;
             text-align: center;
             font-size: 14px;
-            animation: fadeUp 0.6s ease forwards;
-            animation-delay: 0.9s;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 1.1s;
         }
         .login-links a {
             text-decoration: none;
             color: #f9f0f0;
             font-weight: bold;
+            transition: color 0.3s ease;
         }
         .login-links a:hover {
+            color: #007bff;
             text-decoration: underline;
         }
 
         /* FOOTER STYLES */
         .footer {
-            margin-top: 20px;
+            margin-top: 10px;
             text-align: center;
-            color: #fff;
-            font-size: 12px;
-            padding: 10px;
-            animation: fadeUp 0.6s ease forwards;
-            animation-delay: 1.0s;
+            color: #ddd;
+            font-size: 10px;
+            padding: 5px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 1.2s;
         }
         .footer a {
-            color: #fff;
+            color: #ddd;
             text-decoration: none;
             margin: 0 5px;
+            transition: color 0.3s ease;
         }
-        .footer a:hover {
-            text-decoration: underline;
-        }
+        .footer a:hover { color: #007bff; }
         .whatsapp-icon::before {
             content: "📱";
             margin-right: 5px;
@@ -396,31 +325,32 @@
         @media (max-width: 600px) {
             .form-container {
                 width: 95%;
+                margin-top: 15px;
+            }
+            .form-container h2 {
+                font-size: 24px;
             }
             .church-image {
-                width: 80px;
+                width: 60px;
             }
             .form-field label {
-                font-size: 15px;
+                font-size: 13px;
             }
             .form-control {
-                font-size: 14px;
-                padding: 10px 45px 10px 35px;
+                font-size: 14px; /* Slightly smaller but still readable */
+                padding: 12px 45px 12px 35px; /* Taller fields for mobile */
             }
-            .left-icon {
-                left: 10px;
-                font-size: 18px;
+            .left-icon, .eye-icon {
+                font-size: 16px;
             }
-            .eye-icon {
-                right: 12px;
-                font-size: 18px;
-            }
+            .left-icon { left: 8px; }
+            .eye-icon { right: 10px; }
             .button {
-                font-size: 14px;
-                padding: 10px;
+                font-size: 14px; /* Slightly smaller but still prominent */
+                padding: 12px; /* Taller buttons for mobile */
             }
             .footer {
-                font-size: 10px;
+                font-size: 9px;
             }
         }
     </style>
@@ -429,13 +359,13 @@
     <!-- Generate random stars -->
     <script>
         function createStars() {
-            const starCount = 50;
+            const starCount = 30;
             for (let i = 0; i < starCount; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.style.left = Math.random() * 100 + 'vw';
                 star.style.top = Math.random() * 100 + 'vh';
-                star.style.animationDelay = Math.random() * 20 + 's';
+                star.style.animationDelay = Math.random() * 4 + 's';
                 document.body.appendChild(star);
             }
         }
@@ -443,7 +373,7 @@
     </script>
 
     <div class="form-container">
-        <h2>Login</h2>
+        <h2>Login to Parish Mkwawa</h2>
 
         <!-- Church image -->
         <img class="church-image" src="{% static 'images/church.png' %}" alt="Church Image" />
@@ -517,18 +447,13 @@
 
     <!-- Footer -->
     <div class="footer">
-        <p>Developed by SORIVA COMPANY LIMITED</p>
+        <p>Developed by KIZITASOFT COMPANY LIMITED</p>
         <p>
-            For more info and services like this then contact us via the phone number(press it): 
-            <a href="tel:+255741943155">+255741943155</a> | 
-            Whatsapp with whatsapp number(press it): 
-            <a href="https://wa.me/255741943155" class="whatsapp-icon">+255741943155</a> | 
-            email(press it): <a href="mailto:sorivacompany123@gmail.com">sorivacompany@gmail.com</a>
+            Contact: <a href="tel:+255762023662">+255762023662</a> | 
+            <a href="https://wa.me/255762023662" class="whatsapp-icon">WhatsApp</a> | 
+            <a href="mailto:kizitasoft@gmail.com">kizitasoft@gmail.com</a>
         </p>
-        <p>Soriva company limited, Driven by wisdom, powered by innovations</p>
-        <p>Location: Mwenge, Dar es Salaam, near Mlimani City</p>
-        <p>24/7 customer support all days</p>
-        <p>Best wishes & Enjoy using the Parish mkwawa church management system (& a mobile application)</p>
+        <p>Gangilonga, Iringa, near Absa bank | 24/7 Support</p>
     </div>
 
     <script>
@@ -547,24 +472,23 @@
                 const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
                 passwordField.setAttribute('type', type);
                 togglePassword.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+                togglePassword.style.color = type === 'password' ? '#666' : '#007bff';
             });
         }
 
         // 2. REMEMBER ME CHECKBOX + LOCAL STORAGE
         document.addEventListener('DOMContentLoaded', () => {
-            // On page load, check if credentials are stored
             const storedUsername = localStorage.getItem('storedUsername');
             const storedPassword = localStorage.getItem('storedPassword');
             if (storedUsername && storedPassword) {
                 usernameField.value = storedUsername;
                 passwordField.value = storedPassword;
                 rememberMeCheckbox.checked = true;
-                // Show the remember message immediately
                 showRememberMessage(true);
             }
         });
 
-        // Show/Hide the remember message with an animation
+        // Show/Hide the remember message with animation
         rememberMeCheckbox.addEventListener('change', function() {
             showRememberMessage(this.checked);
         });
@@ -574,7 +498,6 @@
                 rememberMessage.classList.add('fade-in');
             } else {
                 rememberMessage.classList.remove('fade-in');
-                // Optionally hide it fully after animation
                 setTimeout(() => {
                     rememberMessage.style.display = 'none';
                 }, 300);
@@ -584,22 +507,17 @@
         // 3. LOGIN BUTTON SPINNER + CREDENTIALS SAVE/REMOVE
         if (loginForm && loginBtn) {
             loginForm.addEventListener('submit', () => {
-                // Show spinner on Login button
                 loginBtn.innerHTML = '<span class="spinner"></span>Processing...';
                 loginBtn.disabled = true;
-
-                // If "Remember Me" is checked, store credentials
                 if (rememberMeCheckbox.checked) {
                     localStorage.setItem('storedUsername', usernameField.value);
                     localStorage.setItem('storedPassword', passwordField.value);
                 } else {
-                    // If unchecked, remove existing credentials
                     localStorage.removeItem('storedUsername');
                     localStorage.removeItem('storedPassword');
                 }
             });
         }
     </script>
-
 </body>
 </html>

@@ -5,146 +5,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome | Mkwawa Kigango ⛪ Application</title>
+    <meta name="theme-color" content="#1E3A8A" />
+    <title>Welcome | Parish Mkwawa ⛪ Application</title>
     <style>
-        /* General Reset */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        /* RESET & BASE STYLES */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        body {
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            font-family: 'Arial', sans-serif;
-            color: white;
-            overflow: hidden;
-            padding: 20px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;  /* Align to the top */
+        html, body {
+            margin: 0;
+            padding: 0;
             min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
-
-        .content {
+        body {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 50px;  /* Add space from the top */
+            padding: 20px 0;
+            background: #000000; /* Black background for heavenly night sky */
+            position: relative;
+            opacity: 0;
+            animation: backgroundFadeIn 1.5s ease forwards;
+        }
+        @keyframes backgroundFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
 
+        /* SHINING STARS */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff; /* White for bright stars */
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s linear infinite;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        /* HEAVENLY ELEMENTS */
+        /* Falling Holy Water Droplets */
+        .holy-water {
+            position: absolute;
+            width: 5px;
+            height: 10px;
+            background: rgba(135, 206, 250, 0.8); /* Light sky blue */
+            border-radius: 50% 50% 0 0;
+            animation: fallDrop 3s linear infinite;
+        }
+        @keyframes fallDrop {
+            0% { transform: translateY(-20px); opacity: 0.8; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Flying Birds */
+        .bird {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2l-2 4h4l-2-4zm-6 6l2 4h8l-2-4h-6zm10 2l2-2v8l-2-2h-12l2 2v-6h10zm-8 6l-2 2v-4l2 2h6l-2-2h-4z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fly 8s linear infinite;
+        }
+        @keyframes fly {
+            0% { transform: translateX(-50px) translateY(20vh) rotate(0deg); }
+            50% { transform: translateX(50vw) translateY(70vh) rotate(20deg); }
+            100% { transform: translateX(100vw) translateY(20vh) rotate(0deg); }
+        }
+
+        /* CONTENT CONTAINER */
+        .content {
+            width: 100vw; /* Full viewport width */
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: floatIn 1.5s ease-in-out infinite alternate, containerSlideIn 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3)); /* Glow effect */
+        }
+        @keyframes containerSlideIn {
+            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes floatIn {
+            0% { transform: translateY(20px); }
+            100% { transform: translateY(0); }
+        }
         h1 {
             font-size: 3em;
-            font-weight: bold;
+            font-weight: 700;
             text-transform: uppercase;
-            animation: fadeInScale 1.5s ease-in-out infinite alternate;
+            color: #f0f4ff; /* Soft white for heavenly feel */
+            text-shadow: 0 0 15px rgba(135, 206, 250, 0.7);
+            animation: fadeInScale 2s ease-in-out infinite alternate;
             line-height: 1.4;
-            margin-bottom: 20px; /* Space between text and progress bar */
+            margin-bottom: 20px;
         }
-
         @keyframes fadeInScale {
-            from {
-                opacity: 0.7;
-                transform: scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1.05);
-            }
+            from { opacity: 0.7; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1.05); }
         }
 
+        /* PROGRESS BAR */
         .progress-container {
-            width: 90%;
-            max-width: 400px;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.3);
+            width: 100%; /* Full width within container */
+            max-width: 400px; /* Constrain width to prevent overflow */
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 5px;
             overflow: hidden;
-            margin-bottom: 20px; /* Space between progress bar and image */
+            margin: 0 auto 20px auto; /* Center and add bottom margin */
         }
-
         .progress-bar {
             height: 100%;
-            background: #4caf50;
+            background: linear-gradient(90deg, #4caf50, #2e7d32); /* Green gradient for holy feel */
             width: 0;
             border-radius: 5px;
             transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
         }
 
-        /* Animated Image */
+        /* CIRCULAR IMAGE CONTAINER */
+        .image-container {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 20px rgba(135, 206, 250, 0.5); /* Heavenly glow */
+            animation: fadeInImage 2s ease-in-out;
+            margin: 0 auto; /* Center the container */
+        }
         .animated-image {
             width: 100%;
-            max-width: 600px; /* Control max size */
-            height: auto;
-            animation: fadeIn 2s ease-in-out;
+            height: 100%;
+            object-fit: cover; /* Ensure image fills the circular container */
+        }
+        @keyframes fadeInImage {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* Responsive Design */
+        /* MEDIA QUERIES */
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2em;
-            }
-
-            .progress-container {
-                height: 8px;
-            }
-
-            .animated-image {
-                max-width: 90%; /* Adjust for small screens */
-            }
+            h1 { font-size: 2em; }
+            .progress-container { height: 8px; max-width: 300px; }
+            .image-container { width: 200px; height: 200px; }
         }
-
         @media (max-width: 360px) {
-            h1 {
-                font-size: 1.6em;
-            }
+            h1 { font-size: 1.6em; }
+            .progress-container { max-width: 250px; }
+            .image-container { width: 150px; height: 150px; }
         }
     </style>
 </head>
 <body>
+    <!-- Generate shining stars -->
+    <script>
+        function createStars() {
+            const starCount = 100;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Generate falling holy water droplets
+        function createHolyWater() {
+            const dropletCount = 50;
+            for (let i = 0; i < dropletCount; i++) {
+                const droplet = document.createElement('div');
+                droplet.className = 'holy-water';
+                droplet.style.left = Math.random() * 100 + 'vw';
+                droplet.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(droplet);
+            }
+        }
+
+        // Generate flying birds
+        function createBirds() {
+            const birdCount = 5;
+            for (let i = 0; i < birdCount; i++) {
+                const bird = document.createElement('div');
+                bird.className = 'bird';
+                bird.style.left = Math.random() * 100 + 'vw';
+                bird.style.animationDelay = Math.random() * 4 + 's';
+                document.body.appendChild(bird);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            createStars();
+            createHolyWater();
+            createBirds();
+            let progressBar = document.getElementById('progressBar');
+            let progress = 0;
+            let duration = 3000; // 3 seconds
+            let interval = 30; // Update every 30ms
+            let increment = (interval / duration) * 100;
+
+            let loader = setInterval(function() {
+                progress += increment;
+                progressBar.style.width = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(loader);
+                    window.location.href = "{% url 'login' %}"; // Redirect to login after 100%
+                }
+            }, interval);
+        });
+    </script>
 
     <div class="content">
-        <h1>Welcome to<br> Mkwawa Kigango ⛪ Application</h1>
+        <h1>Welcome to<br> Parish Mkwawa ⛪ Application</h1>
 
         <div class="progress-container">
             <div class="progress-bar" id="progressBar"></div>
         </div>
 
-        <!-- Large Animated Church Image -->
-        <img src="{% static 'images/church.png' %}" alt="Church" class="animated-image">
+        <!-- Circular Image Container -->
+        <div class="image-container">
+            <img src="{% static 'images/church.png' %}" alt="Church" class="animated-image">
+        </div>
     </div>
-
-    <script>
-        // Loading Bar Logic
-        let progressBar = document.getElementById('progressBar');
-        let progress = 0;
-        let duration = 3000; // 3 seconds
-        let interval = 30; // Update every 30ms
-        let increment = (interval / duration) * 100;
-
-        let loader = setInterval(function() {
-            progress += increment;
-            progressBar.style.width = progress + '%';
-
-            if (progress >= 100) {
-                clearInterval(loader);
-                window.location.href = "{% url 'login' %}";  // Redirect to login after 100%
-            }
-        }, interval);
-    </script>
-
 </body>
 </html>
